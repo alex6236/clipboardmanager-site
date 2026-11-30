@@ -43,19 +43,6 @@
   ]
 }
 </script>
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem("cm-theme");
-    if (t !== "dark" && t !== "light") {
-      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    document.documentElement.setAttribute("data-theme", t);
-  } catch (e) {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
-})();
-</script>
 <style>
 :root{
   --bg:#f7f9fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#f3f5f7;
@@ -245,6 +232,7 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114086821" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<script src="/theme.js"></script>
 </head>
 <body>
 
@@ -857,14 +845,6 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
     });
   });
 
-  var themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("cm-theme", next); } catch (e) {}
-    });
-  }
 
   try {
       if (new URLSearchParams(location.search).get("lang") === "en") {
@@ -907,5 +887,8 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
     .catch(function(){ /* остаётся статическая цена из текста */ });
 })();
 </script>
+<script src="/cookie-notice.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/lang-router.js" defer></script>
 </body>
 </html>

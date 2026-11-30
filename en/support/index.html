@@ -16,19 +16,6 @@
 <meta property="og:image" content="https://clipboardmanager.ru/res/main-history-ru.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow">
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem("cm-theme");
-    if (t !== "dark" && t !== "light") {
-      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    document.documentElement.setAttribute("data-theme", t);
-  } catch (e) {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
-})();
-</script>
 <style>
 :root{
   --bg:#f7f9fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#f3f5f7;
@@ -130,6 +117,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 44px;color:var(--muted)
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114086821" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<script src="/theme.js"></script>
 </head>
 <body>
 
@@ -262,17 +250,12 @@ footer{border-top:1px solid var(--border);padding:36px 0 44px;color:var(--muted)
 <script>
 (function(){
   var root = document.documentElement;
-  var themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("cm-theme", next); } catch (e) {}
-    });
-  }
   var year = new Date().getFullYear();
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = year; });
 })();
 </script>
+<script src="/cookie-notice.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/lang-router.js" defer></script>
 </body>
 </html>

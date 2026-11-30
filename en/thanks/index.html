@@ -19,6 +19,17 @@
     --shadow:0 2px 10px rgba(0,0,0,.35);
   }
 }
+:root[data-theme="dark"]{
+    --bg:#1a1d24; --panel:#232833; --text:#f3f5f8; --muted:#9aa7b5; --border:#333b49;
+    --accent:#4cc2ff; --accent-hover:#7ad1ff; --ok:#54d364; --field:#2b3140;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+:root[data-theme="light"]{
+  --bg:#f7f9fb; --panel:#ffffff; --text:#1f2430; --muted:#5d6a78; --border:#e1e6ec;
+  --accent:#0078d4; --accent-hover:#106ebe; --ok:#107c10; --field:#ffffff;
+  --shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:grid;place-items:center;padding:32px 20px;
   background:var(--bg);color:var(--text);
@@ -62,6 +73,7 @@ if (new URLSearchParams(location.search).get("test") !== "1") {
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114086821" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<script src="/theme.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -150,5 +162,8 @@ if (new URLSearchParams(location.search).get("test") !== "1") {
   });
 })();
 </script>
+<script src="/cookie-notice.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/lang-router.js" defer></script>
 </body>
 </html>
