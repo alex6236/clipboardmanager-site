@@ -81,6 +81,9 @@ input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;borde
   background:#fde7e9;color:#a4262c}
 @media (prefers-color-scheme: dark){.error{background:#3a2226;color:#ffb3b8}}
 .note{color:var(--muted);font-size:13px}
+.consent{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:13px;font-weight:400;color:var(--muted);line-height:1.45}
+.consent input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.consent a{color:var(--accent)}
 footer{border-top:1px solid var(--border);background:var(--panel);padding:22px 0;color:var(--muted);font-size:13px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .foot a{color:var(--muted);text-decoration:none;margin-right:16px}
@@ -124,6 +127,12 @@ footer{border-top:1px solid var(--border);background:var(--panel);padding:22px 0
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
                placeholder="you@example.com" required>
         <p class="hint">На этот адрес придёт копия ключа. Он же нужен, чтобы получить ключ повторно.</p>
+        <label class="consent" for="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>Даю согласие на обработку моей электронной почты для выдачи лицензионного
+            ключа и подтверждаю, что прочитал
+            <a href="../privacy/" target="_blank" rel="noopener">политику обработки персональных данных</a>.</span>
+        </label>
         <button class="btn" id="payBtn" type="submit">Перейти к оплате</button>
         <div class="error" id="err" role="alert"></div>
       </form>
@@ -170,6 +179,8 @@ footer{border-top:1px solid var(--border);background:var(--panel);padding:22px 0
   var btn = document.getElementById('payBtn');
   var err = document.getElementById('err');
   var input = document.getElementById('email');
+  var consent = document.getElementById('consent');
+  var CONSENT_VERSION = '2026-12-04';
 
   function fail(message){
     err.textContent = message;
@@ -185,12 +196,21 @@ footer{border-top:1px solid var(--border);background:var(--panel);padding:22px 0
       input.focus();
       return;
     }
+    if (!consent.checked) {
+      fail('Отметьте согласие на обработку персональных данных.');
+      consent.focus();
+      return;
+    }
     btn.disabled = true;
     btn.textContent = 'Готовим оплату…';
     fetch(API_BASE + '/api/checkout', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lang: 'ru', email: email })
+      body: JSON.stringify({
+        lang: 'ru',
+        email: email,
+        consent: { version: CONSENT_VERSION, ts: new Date().toISOString() }
+      })
     }).then(function(r){
       if (!r.ok) throw new Error('bad status');
       return r.json();
