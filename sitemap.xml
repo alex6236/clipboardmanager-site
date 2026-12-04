@@ -205,4 +205,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://clipboardmanager.ru/consent/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://clipboardmanager.ru/consent/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://clipboardmanager.ru/en/consent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clipboardmanager.ru/consent/" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://clipboardmanager.ru/en/consent/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://clipboardmanager.ru/consent/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://clipboardmanager.ru/en/consent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clipboardmanager.ru/consent/" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
