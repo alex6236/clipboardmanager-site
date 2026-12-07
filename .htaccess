@@ -4,5 +4,5 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
-  RewriteRule ^/?$ https://clipboardmanager.ru/en/ [R=301,L]
+  RewriteRule ^/?$ https://clipboardmanager.ru/en/? [R=301,L]
 </IfModule>
