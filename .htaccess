@@ -1,0 +1,8 @@
+# Устаревший адрес ?lang=en -> английская версия /en/ (серверный 301).
+# Нужен поисковикам: клиентский JS-редирект в index.html видят не все краулеры.
+# Если хостинг не Apache или .htaccess отключён, правило просто игнорируется.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+  RewriteRule ^/?$ /en/? [R=301,L]
+</IfModule>
