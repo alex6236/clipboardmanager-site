@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="128x128" href="../res/app-icon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Руководство пользователя ClipboardManager Plus</title>
 <meta name="description" content="Горячие клавиши, история копий, категории, быстрые слоты, шаблоны с переменными, скриншоты с редактором и настройки ClipboardManager Plus.">
@@ -75,7 +78,7 @@
 <body>
 
 <header class="wrap">
-  <div class="brand"><span class="dot"></span> ClipboardManager Plus</div>
+  <div class="brand"><img class="dot" src="../res/app-icon.png" alt="" style="display:inline-block;background:none;object-fit:cover"> ClipboardManager Plus</div>
   <nav>
     <a href="/">Главная</a>
     <a href="/download/">Скачать</a>
@@ -176,7 +179,7 @@
       <li><b>Удалить</b> — отправляет запись в корзину.</li>
       <li><b>Вставить как…</b> — <span class="pro">Pro</span>: вставить текст в верхнем или нижнем регистре, с заглавной буквы, без лишних пробелов или без переносов строк.</li>
     </ul>
-    <div class="note">Двойной клик по записи делает то же, что <kbd>Enter</kbd>. Если включена настройка «Закрывать окно после вставки», окно спрячется сразу после отправки текста.</div>
+    <div class="note">Одинарный клик по записи копирует её в буфер обмена и показывает плашку «Скопировано»; отключается в настройках, пункт «Копировать запись при одиночном клике». Двойной клик по записи делает то же, что <kbd>Enter</kbd>. Если включена настройка «Закрывать окно после вставки», окно спрячется сразу после отправки текста, а при «Спрятать после копирования» — сразу после копирования.</div>
 
     <h2 id="quickmenu">Быстрое меню у курсора</h2>
     <p>Сочетание <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> открывает компактный список недавних записей прямо там, где стоит курсор. Двойной клик или <kbd>Enter</kbd> вставляет запись в то окно, которое было активным до открытия меню, <kbd>Esc</kbd> закрывает список.</p>
