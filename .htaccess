@@ -6,3 +6,6 @@
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
   RewriteRule ^/?$ https://clipboardmanager.ru/en/? [R=301,L]
 </IfModule>
+
+# Своя страница 404 со ссылками на разделы сайта.
+ErrorDocument 404 /404.html
