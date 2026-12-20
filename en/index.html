@@ -212,6 +212,16 @@ button{font-family:inherit}
 .app-window--collapsed .app-body{grid-template-columns:1fr}
 .tb-on{color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px}
 .demo-caption{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+.app-row .rt.mono{font-family:var(--mono);font-size:.69rem}
+.c-k{color:#7c3aed}.c-s{color:#0a7a2f}.c-n{color:#b45309}
+[data-theme="dark"] .c-k{color:#c586c0}
+[data-theme="dark"] .c-s{color:#6ccb5f}
+[data-theme="dark"] .c-n{color:#dcdcaa}
+.code-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 24px}
+.code-shot{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-l);padding:10px;box-shadow:var(--shadow)}
+.code-shot a{display:block}
+.code-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-m)}
+.code-shot figcaption{margin:8px 0 0;color:var(--muted);font-size:.85rem;text-align:center}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-l);padding:22px;box-shadow:var(--shadow)}
 .feat .fico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
@@ -271,6 +281,7 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
 [hidden]{display:none!important}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:32px}
+  .code-shots{grid-template-columns:1fr}
   .features{grid-template-columns:1fr 1fr}
   .price-grid{grid-template-columns:1fr}
   .dl-links{grid-template-columns:1fr}
@@ -386,11 +397,13 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
             <div class="side-sub" data-t="m-work">Work</div>
             <div class="side-sub" data-t="m-nogroup">No group</div>
             <div class="side-item" data-t="m-images">Images</div>
+            <div class="side-item" data-t="m-code">Code</div>
             <div class="side-group" data-t="m-workcat">Work</div>
             <div class="side-sub" data-t="m-personal">Personal</div>
             <div class="side-sub" data-t="m-links">Links</div>
           </div>
           <div class="app-list">
+            <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="rt mono"><span class="c-k">def</span> format_date(d): <span class="c-k">return</span> <span class="c-s">"%Y-%m-%d"</span></span><span class="rd">today 09:10</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e1">Welcome to ClipboardManager! Press Ctrl+Shift+V …</span><span class="rd" data-t="d1">today 09:02</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e2">Weekly report: milestone 2 shipped — API review</span><span class="rd" data-t="d2">today 08:47</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e3">To-do: write tests for reorder · update docs · bump version</span><span class="rd" data-t="d3">today 08:12</span></div>
@@ -464,6 +477,29 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
       </div>
       <p class="demo-caption" data-t="cat-cap">Category panel collapsed — history uses the full width</p>
     </div>
+  </div>
+</section>
+
+<section class="section" id="code">
+  <div class="container">
+    <h2 data-t="code-h2">Code now copies as code</h2>
+    <p class="sub" data-t="code-lead">Copied code is saved in your history with its line breaks and indentation. It shows in monospace in the list, and the preview card highlights keywords, strings, comments and numbers.</p>
+    <div class="code-shots">
+      <figure class="code-shot">
+        <a href="../res/code-light-en.png" target="_blank" rel="noopener"><img src="../res/code-light-en.png" width="1265" height="1018" loading="lazy" alt="ClipboardManager Plus, light theme: history with highlighted code in the card"></a>
+        <figcaption data-t="code-cap-light">Light theme</figcaption>
+      </figure>
+      <figure class="code-shot">
+        <a href="../res/code-dark-en.png" target="_blank" rel="noopener"><img src="../res/code-dark-en.png" width="1265" height="1018" loading="lazy" alt="ClipboardManager Plus, dark theme: history with highlighted code in the card"></a>
+        <figcaption data-t="code-cap-dark">Dark theme</figcaption>
+      </figure>
+    </div>
+    <ul class="check-list" style="max-width:760px">
+      <li data-t="code-1">Line breaks and indentation are kept: pasting into an editor returns the same code you copied</li>
+      <li data-t="code-2">Syntax highlighting in the card works in both light and dark themes</li>
+      <li data-t="code-3">A Code section in the left panel shows only entries detected as code</li>
+      <li data-t="code-4">Search matches code across lines, and duplicates ignore line breaks</li>
+    </ul>
   </div>
 </section>
 

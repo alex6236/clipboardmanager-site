@@ -212,6 +212,16 @@ button{font-family:inherit}
 .app-window--collapsed .app-body{grid-template-columns:1fr}
 .tb-on{color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px}
 .demo-caption{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+.app-row .rt.mono{font-family:var(--mono);font-size:.69rem}
+.c-k{color:#7c3aed}.c-s{color:#0a7a2f}.c-n{color:#b45309}
+[data-theme="dark"] .c-k{color:#c586c0}
+[data-theme="dark"] .c-s{color:#6ccb5f}
+[data-theme="dark"] .c-n{color:#dcdcaa}
+.code-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 24px}
+.code-shot{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-l);padding:10px;box-shadow:var(--shadow)}
+.code-shot a{display:block}
+.code-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-m)}
+.code-shot figcaption{margin:8px 0 0;color:var(--muted);font-size:.85rem;text-align:center}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-l);padding:22px;box-shadow:var(--shadow)}
 .feat .fico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
@@ -271,6 +281,7 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
 [hidden]{display:none!important}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:32px}
+  .code-shots{grid-template-columns:1fr}
   .features{grid-template-columns:1fr 1fr}
   .price-grid{grid-template-columns:1fr}
   .dl-links{grid-template-columns:1fr}
@@ -386,11 +397,13 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
             <div class="side-sub" data-t="m-work">Work</div>
             <div class="side-sub" data-t="m-nogroup">Без группы</div>
             <div class="side-item" data-t="m-images">Изображения</div>
+            <div class="side-item" data-t="m-code">Код</div>
             <div class="side-group" data-t="m-workcat">Work</div>
             <div class="side-sub" data-t="m-personal">Personal</div>
             <div class="side-sub" data-t="m-links">Links</div>
           </div>
           <div class="app-list">
+            <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="rt mono" data-ht="e0"><span class="c-k">def</span> format_date(d): <span class="c-k">return</span> <span class="c-s">"%Y-%m-%d"</span></span><span class="rd" data-t="d8">сегодня 09:10</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e1">Welcome to ClipboardManager! Press Ctrl+Shift+V …</span><span class="rd" data-t="d1">сегодня 09:02</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e2">Weekly report: milestone 2 shipped — API review</span><span class="rd" data-t="d2">сегодня 08:47</span></div>
             <div class="app-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span class="rt" data-t="e3">To-do: write tests for reorder · update docs · bump version</span><span class="rd" data-t="d3">сегодня 08:12</span></div>
@@ -464,6 +477,29 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
       </div>
       <p class="demo-caption" data-t="cat-cap">Панель категорий свёрнута — история занимает всю ширину</p>
     </div>
+  </div>
+</section>
+
+<section class="section" id="code">
+  <div class="container">
+    <h2 data-t="code-h2">Код теперь копируется как код</h2>
+    <p class="sub" data-t="code-lead">Скопированный код сохраняется в истории с переносами строк и отступами. В списке он набран моноширинным шрифтом, а во всплывающей карточке подсвечивается — ключевые слова, строки, комментарии и числа.</p>
+    <div class="code-shots">
+      <figure class="code-shot">
+        <a href="res/code-light-ru.png" data-ru-href="res/code-light-ru.png" data-en-href="res/code-light-en.png" target="_blank" rel="noopener"><img data-ru-src="res/code-light-ru.png" data-en-src="res/code-light-en.png" src="res/code-light-ru.png" width="1265" height="1018" loading="lazy" alt="ClipboardManager Plus, светлая тема: история с подсвеченным кодом в карточке"></a>
+        <figcaption data-t="code-cap-light">Светлая тема</figcaption>
+      </figure>
+      <figure class="code-shot">
+        <a href="res/code-dark-ru.png" data-ru-href="res/code-dark-ru.png" data-en-href="res/code-dark-en.png" target="_blank" rel="noopener"><img data-ru-src="res/code-dark-ru.png" data-en-src="res/code-dark-en.png" src="res/code-dark-ru.png" width="1265" height="1018" loading="lazy" alt="ClipboardManager Plus, тёмная тема: история с подсвеченным кодом в карточке"></a>
+        <figcaption data-t="code-cap-dark">Тёмная тема</figcaption>
+      </figure>
+    </div>
+    <ul class="check-list" style="max-width:760px">
+      <li data-t="code-1">Переносы строк и отступы сохраняются: вставка в редактор возвращает тот же код</li>
+      <li data-t="code-2">Подсветка синтаксиса в карточке работает в светлой и тёмной темах</li>
+      <li data-t="code-3">В левой панели появился раздел «Код»: в нём только записи, распознанные как код</li>
+      <li data-t="code-4">Поиск находит код по словам из разных строк, а дубли распознаются независимо от переносов</li>
+    </ul>
   </div>
 </section>
 
@@ -737,9 +773,17 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
       "m-file":"Файл","m-edit":"Правка","m-cat":"Категории","m-view":"Вид","m-settings":"Настройки","m-help":"Справка",
       "m-search":"Поиск по истории…",
       "m-all":"Все записи","m-pinned":"Закреплённые","m-slots":"Быстрые слоты","m-nocat":"Без категории","m-trash":"Корзина",
-      "m-templates":"Шаблоны","m-work":"Work","m-nogroup":"Без группы","m-images":"Изображения",
+      "m-templates":"Шаблоны","m-work":"Work","m-nogroup":"Без группы","m-images":"Изображения","m-code":"Код",
       "m-workcat":"Work","m-personal":"Personal","m-links":"Links",
       "m-status":"200 записей · @ — шаблоны",
+      "e0":"<span class=\"c-k\">def</span> format_date(d): <span class=\"c-k\">return</span> <span class=\"c-s\">\"%Y-%m-%d\"</span>","d8":"сегодня 09:10",
+      "code-h2":"Код теперь копируется как код",
+      "code-lead":"Скопированный код сохраняется в истории с переносами строк и отступами. В списке он набран моноширинным шрифтом, а во всплывающей карточке подсвечивается — ключевые слова, строки, комментарии и числа.",
+      "code-cap-light":"Светлая тема","code-cap-dark":"Тёмная тема",
+      "code-1":"Переносы строк и отступы сохраняются: вставка в редактор возвращает тот же код",
+      "code-2":"Подсветка синтаксиса в карточке работает в светлой и тёмной темах",
+      "code-3":"В левой панели появился раздел «Код»: в нём только записи, распознанные как код",
+      "code-4":"Поиск находит код по словам из разных строк, а дубли распознаются независимо от переносов",
       "e1":"Welcome to ClipboardManager! Press Ctrl+Shift+V …","d1":"сегодня 09:02",
       "e2":"Weekly report: milestone 2 shipped — API review","d2":"сегодня 08:47",
       "e3":"To-do: write tests for reorder · update docs · bump version","d3":"сегодня 08:12",
@@ -817,9 +861,17 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
       "m-file":"File","m-edit":"Edit","m-cat":"Categories","m-view":"View","m-settings":"Settings","m-help":"Help",
       "m-search":"Search history…",
       "m-all":"All items","m-pinned":"Pinned","m-slots":"Quick slots","m-nocat":"Uncategorized","m-trash":"Trash",
-      "m-templates":"Snippets","m-work":"Work","m-nogroup":"No group","m-images":"Images",
+      "m-templates":"Snippets","m-work":"Work","m-nogroup":"No group","m-images":"Images","m-code":"Code",
       "m-workcat":"Work","m-personal":"Personal","m-links":"Links",
       "m-status":"200 items · @ for snippets",
+      "e0":"<span class=\"c-k\">def</span> format_date(d): <span class=\"c-k\">return</span> <span class=\"c-s\">\"%Y-%m-%d\"</span>","d8":"today 09:10",
+      "code-h2":"Code now copies as code",
+      "code-lead":"Copied code is saved in your history with its line breaks and indentation. It shows in monospace in the list, and the preview card highlights keywords, strings, comments and numbers.",
+      "code-cap-light":"Light theme","code-cap-dark":"Dark theme",
+      "code-1":"Line breaks and indentation are kept: pasting into an editor returns the same code you copied",
+      "code-2":"Syntax highlighting in the card works in both light and dark themes",
+      "code-3":"A Code section in the left panel shows only entries detected as code",
+      "code-4":"Search matches code across lines, and duplicates ignore line breaks",
       "e1":"Welcome to ClipboardManager! Press Ctrl+Shift+V …","d1":"today 09:02",
       "e2":"Weekly report: milestone 2 shipped — API review","d2":"today 08:47",
       "e3":"To-do: write tests for reorder · update docs · bump version","d3":"today 08:12",
@@ -908,6 +960,10 @@ footer{border-top:1px solid var(--border);padding:40px 0 48px;color:var(--muted)
     document.querySelectorAll("[data-ru-href]").forEach(function (el) {
       var h = el.getAttribute(lang === "ru" ? "data-ru-href" : "data-en-href");
       if (h) el.setAttribute("href", h);
+    });
+    document.querySelectorAll("[data-ru-src]").forEach(function (el) {
+      var s = el.getAttribute(lang === "ru" ? "data-ru-src" : "data-en-src");
+      if (s) el.setAttribute("src", s);
     });
     document.title = lang === "ru"
       ? "ClipboardManager Plus — менеджер буфера обмена для Windows"
